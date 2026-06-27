@@ -1,0 +1,48 @@
+{
+  "name": "goserve",
+  "displayName": "GoServe - Mission Trip Planner",
+  "description": "Plan and organize mission trips with worship songs, language phrases, evangelism tools, and more.",
+  "version": "0.1.0",
+  "publisher": "goserve",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "goserve.openDashboard",
+        "title": "GoServe: Open Mission Trip Planner"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "goserve",
+          "title": "GoServe",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "goserve": [
+        {
+          "type": "webview",
+          "id": "goserve.sidebar",
+          "name": "Mission Planner"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.3.0"
+  }
+}
